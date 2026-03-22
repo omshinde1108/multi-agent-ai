@@ -1,0 +1,23 @@
+# Multi-Agent AI System — Python Dependencies
+# All packages are free and open-source
+
+# Web framework
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+
+# HTTP client (for Ollama calls)
+requests==2.31.0
+
+# CORS and static file serving (included in fastapi[all] but listed explicitly)
+python-multipart==0.0.9
+aiofiles==23.2.1
+
+# Data validation
+pydantic==2.7.1
+
+# Utilities
+python-dotenv==1.0.1
+
+# Optional: CrewAI (uncomment if you want native CrewAI integration)
+# crewai==0.28.0
+# crewai-tools==0.1.7

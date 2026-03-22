@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Agent AI System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ HEADER ══════════════════════════════ -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">NEXUS<span class="logo-accent">AI</span></span>
+      </div>
+      <div class="header-right">
+        <div class="status-pill" id="statusPill">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Checking…</span>
+        </div>
+        <button class="btn-icon" id="historyBtn" title="Task History">⏱</button>
+        <button class="btn-icon" id="themeBtn" title="Toggle Theme">◑</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════ MAIN ════════════════════════════════ -->
+  <main class="main">
+
+    <!-- ── Hero ── -->
+    <section class="hero">
+      <p class="hero-kicker">Powered by Ollama · 100% Local · Zero Cost</p>
+      <h1 class="hero-title">Collaborative<br /><em>Multi-Agent</em><br />Intelligence</h1>
+      <p class="hero-sub">
+        Four specialized AI agents work in sequence — Research, Plan,
+        Execute, Review — to solve any problem with shared memory and full transparency.
+      </p>
+    </section>
+
+    <!-- ── Agent pipeline diagram ── -->
+    <section class="pipeline-bar">
+      <div class="pipeline-step" data-agent="research_agent">
+        <div class="pipeline-icon">🔍</div>
+        <div class="pipeline-label">Research</div>
+        <div class="pipeline-status">idle</div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step" data-agent="planner_agent">
+        <div class="pipeline-icon">📋</div>
+        <div class="pipeline-label">Planner</div>
+        <div class="pipeline-status">idle</div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step" data-agent="execution_agent">
+        <div class="pipeline-icon">⚡</div>
+        <div class="pipeline-label">Executor</div>
+        <div class="pipeline-status">idle</div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step" data-agent="reviewer_agent">
+        <div class="pipeline-icon">✅</div>
+        <div class="pipeline-label">Reviewer</div>
+        <div class="pipeline-status">idle</div>
+      </div>
+    </section>
+
+    <!-- ── Input card ── -->
+    <section class="input-card">
+      <div class="input-row">
+        <div class="input-group">
+          <label class="input-label" for="taskInput">Your Task</label>
+          <textarea
+            id="taskInput"
+            class="task-textarea"
+            placeholder="Describe what you want the agents to do…&#10;e.g. &quot;Write a Python web scraper for Hacker News&quot;"
+            rows="4"
+          ></textarea>
+        </div>
+      </div>
+      <div class="controls-row">
+        <div class="model-select-wrap">
+          <label class="input-label" for="modelSelect">Model</label>
+          <select id="modelSelect" class="model-select">
+            <option value="llama3.2">llama3.2</option>
+            <option value="mistral">mistral</option>
+            <option value="llama2">llama2</option>
+            <option value="codellama">codellama</option>
+            <option value="phi3">phi3</option>
+          </select>
+        </div>
+        <button class="run-btn" id="runBtn">
+          <span class="run-btn-inner">
+            <span class="run-icon">▶</span>
+            <span class="run-text">Run Agents</span>
+          </span>
+          <span class="run-loader hidden">Processing…</span>
+        </button>
+        <button class="clear-btn" id="clearBtn" title="Clear results">✕ Clear</button>
+      </div>
+    </section>
+
+    <!-- ── Results area (hidden until run) ── -->
+    <section class="results-area hidden" id="resultsArea">
+
+      <!-- Timer badge -->
+      <div class="results-meta">
+        <span class="session-badge" id="sessionBadge">session –</span>
+        <span class="duration-badge" id="durationBadge">–</span>
+        <button class="copy-btn" id="copyBtn">⎘ Copy result</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" data-tab="final">Final Output</button>
+        <button class="tab" data-tab="research">Research</button>
+        <button class="tab" data-tab="plan">Plan</button>
+        <button class="tab" data-tab="execution">Execution</button>
+        <button class="tab" data-tab="logs">Agent Logs</button>
+      </div>
+
+      <div class="tab-content active" id="tab-final">
+        <div class="output-box" id="finalOutput"></div>
+      </div>
+      <div class="tab-content" id="tab-research">
+        <div class="output-box" id="researchOutput"></div>
+      </div>
+      <div class="tab-content" id="tab-plan">
+        <div class="output-box" id="planOutput"></div>
+      </div>
+      <div class="tab-content" id="tab-execution">
+        <div class="output-box" id="executionOutput"></div>
+      </div>
+      <div class="tab-content" id="tab-logs">
+        <div class="log-stream" id="logStream"></div>
+      </div>
+    </section>
+
+    <!-- ── Error banner ── -->
+    <div class="error-banner hidden" id="errorBanner">
+      <span class="error-icon">⚠</span>
+      <span id="errorMsg">Something went wrong.</span>
+      <button class="error-close" onclick="document.getElementById('errorBanner').classList.add('hidden')">✕</button>
+    </div>
+
+  </main>
+
+  <!-- ══════════════════════════ HISTORY DRAWER ════════════════════════════ -->
+  <aside class="drawer" id="historyDrawer">
+    <div class="drawer-header">
+      <h2>Task History</h2>
+      <button class="btn-icon" id="closeDrawer">✕</button>
+    </div>
+    <div class="drawer-body" id="historyList">
+      <p class="empty-msg">No past sessions found.</p>
+    </div>
+  </aside>
+  <div class="drawer-overlay hidden" id="drawerOverlay"></div>
+
+  <!-- ══════════════════════════ CHAT PANEL (bonus) ═══════════════════════ -->
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-header">
+      <span>💬 Quick Chat</span>
+      <button class="btn-icon" id="chatToggle">−</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg system">👋 Ask me to pre-fill the task box, load history, or explain a result.</div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Type a message…" />
+      <button id="chatSend">→</button>
+    </div>
+  </div>
+  <button class="chat-fab" id="chatFab">💬</button>
+
+  <script src="static/js/app.js"></script>
+</body>
+</html>
